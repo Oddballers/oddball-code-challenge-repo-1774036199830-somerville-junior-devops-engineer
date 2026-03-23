@@ -28,7 +28,7 @@ variable "project_name" {
 variable "ec2_ami" {
   description = "AMI ID for EC2 instance"
   type        = string
-  default     = "ami-0c02fb55956c7d316"
+  default     = "ami-10c245e21e654324d5d2e"
 }
 
 variable "ec2_instance_type" {
@@ -125,11 +125,9 @@ resource "aws_db_instance" "app_db" {
 }
 
 output "s3_bucket_name" {
-  value = aws_s3_bucket.app_bucket.bucket
 }
 
 output "ecr_repository_url" {
-  value = aws_ecr_repository.app_repo.repository_url
 }
 
 output "ec2_instance_id" {
