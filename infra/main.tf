@@ -28,7 +28,7 @@ variable "project_name" {
 variable "ec2_ami" {
   description = "AMI ID for EC2 instance"
   type        = string
-  default     = "ami-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  default     = "ami-10c245e21e654324d5d2e"
 }
 
 variable "ec2_instance_type" {
