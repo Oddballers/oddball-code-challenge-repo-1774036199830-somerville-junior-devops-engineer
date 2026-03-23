@@ -23,31 +23,30 @@ This challenge is tailored toward practical DevOps fundamentals such as containe
 ## Requirements
 Complete the following tasks:
 
-1. **Docker Application Validation**
-   - Review the provided Node.js app in `src/app.ts`
-   - Confirm the Docker image builds successfully using the provided `Dockerfile`
-   - Ensure the container exposes the expected application port
-
-2. **Terraform Infrastructure Completion**
+1. **Terraform Infrastructure Completion**
    - Review the Terraform starter in `infra/main.tf`
    - Configure resources for:
      - **EC2** instance
      - **S3** bucket
      - **RDS** instance
      - **ECR** repository
-   - Keep the Terraform implementation simple and readable
-   - Use variables where appropriate
+   - Move Variables and Outputs to separate files for better organization
+   - Deploy the infrastructure to the AWS account provided.
 
-3. **Deployment Readiness**
-   - Make sure the infrastructure files are logically organized and can pass `terraform fmt`
-   - Ensure the Docker workflow aligns with pushing an image to ECR conceptually
-   - Add brief notes in your submission explaining how the app would be deployed to EC2 using the built Docker image
+2. **Docker Application Validation**
+    - Review the provided Node.js app in `src/app.ts`
+    - Confirm the Docker image builds successfully using the provided `Dockerfile`
+    - Ensure the container exposes the expected application port
+    - Build and run the Docker container locally to verify it works as expected!
 
-4. **Reasoning**
-   - Be prepared to explain:
-     - Why Terraform is useful for AWS infrastructure
-     - Why ECR is used in this workflow
-     - How EC2, S3, and RDS fit into a basic application deployment architecture
+3. **Github Actions Workflow**
+   - Create a simple GitHub Actions workflow that:
+     - Builds the Docker image from the provided `Dockerfile`
+     - Pushes the image to ECR
+     - Validates the Terraform configuration (e.g., using `terraform validate`)
+
+4. **Stretch Goal (Optional)**
+   - If time allows, write a simple script or command that would run the Docker container on the provisioned EC2 instance using the image from ECR.
 
 ## Technical Specifications
 - Language/runtime for app: **Node.js + TypeScript**
